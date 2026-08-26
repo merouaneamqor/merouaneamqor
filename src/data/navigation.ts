@@ -1,10 +1,9 @@
 export const navLinks = [
+  { label: "Work",         href: "#work" },
   { label: "About",        href: "#about" },
   { label: "Services",     href: "#services" },
-  { label: "Skills",       href: "#skills" },
   { label: "Experience",   href: "#experience" },
   { label: "Case Studies", href: "#case-studies" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "Contact",      href: "#contact" },
 ];
 

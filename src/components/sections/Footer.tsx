@@ -19,12 +19,12 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm" style={{ background: "var(--coral)" }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm" style={{ background: "var(--accent)" }}>
                 MA
               </div>
-              <span className="font-semibold" style={{ color: "var(--text)" }}>Merouane Amqor</span>
+              <span className="font-display font-semibold" style={{ color: "var(--text)" }}>Merouane Amqor</span>
             </div>
-            <p className="text-xs" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>
+            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
               R&D Engineering Lead · Cegid · Rails · AI
             </p>
             <p className="text-xs mt-1 flex items-center gap-1" style={{ color: "var(--text-muted)", opacity: 0.6 }}>
@@ -41,7 +41,7 @@ export default function Footer() {
                 href={link.href}
                 className="text-xs transition-colors hover:underline"
                 style={{ color: "var(--text-muted)" }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--coral)"}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--accent)"}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--text-muted)"}
               >
                 {link.label}
@@ -61,8 +61,8 @@ export default function Footer() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-150 border"
                 style={{ background: "var(--bg-card-alt)", borderColor: "var(--border)", color: "var(--text-muted)" }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(204,87,51,0.35)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--coral)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.35)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--accent)";
                 }}
                 onMouseLeave={e => {
                   (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";

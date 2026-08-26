@@ -27,7 +27,9 @@ export default function Navbar() {
   const [scrollProgress, setProgress] = useState(0);
   const [mobileOpen, setMobileOpen]   = useState(false);
   const [active, setActive]           = useState("");
-  const [dark, setDark]               = useState(false);
+  const [dark, setDark]               = useState(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+  );
   const menuRef                        = useRef<HTMLDivElement>(null);
 
   // Scroll position + progress
@@ -65,11 +67,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Theme init
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
   // Escape key
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
@@ -92,7 +89,7 @@ export default function Navbar() {
 
   function close() { setMobileOpen(false); }
 
-  const bg = dark ? "rgba(14,13,12,0.92)" : "rgba(250,249,246,0.92)";
+  const bg = dark ? "rgba(11,20,36,0.92)" : "rgba(243,237,227,0.92)";
 
   return (
     <>
@@ -110,7 +107,7 @@ export default function Navbar() {
           className="absolute bottom-0 left-0 h-[2px] transition-all duration-100"
           style={{
             width: `${scrollProgress * 100}%`,
-            background: "var(--coral)",
+            background: "var(--accent)",
             opacity: scrollProgress > 0.01 ? 1 : 0,
           }}
         />
@@ -119,11 +116,11 @@ export default function Navbar() {
 
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 group shrink-0" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 transition-all duration-200 group-hover:scale-105" style={{ boxShadow: "0 2px 8px rgba(204,87,51,0.3)" }}>
+            <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 transition-all duration-200 group-hover:scale-105" style={{ boxShadow: "0 2px 8px rgba(107,127,59,0.3)" }}>
               <Image src="/avatar.jpg" alt="Merouane Amqor" width={32} height={32} className="object-cover object-top w-full h-full" />
             </div>
             <div className="hidden sm:block">
-              <p className="text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
+              <p className="font-display text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
               <p className="text-[10px] leading-tight" style={{ color: "var(--text-muted)" }}>R&D Engineering Lead · Cegid</p>
             </div>
           </a>
@@ -149,7 +146,7 @@ export default function Navbar() {
                   {isActive && (
                     <span
                       className="absolute bottom-0 left-3 right-3 h-px rounded-full"
-                      style={{ background: "var(--coral)" }}
+                      style={{ background: "var(--accent)" }}
                     />
                   )}
                 </a>
@@ -165,7 +162,7 @@ export default function Navbar() {
             </div>
             <a
               href="#contact"
-              className="px-4 py-2 text-sm font-semibold text-white rounded-lg transition-all btn-coral"
+              className="px-4 py-2 text-sm font-semibold text-white rounded-lg transition-all btn-accent"
             >
               Start a Project
             </a>
@@ -228,7 +225,7 @@ export default function Navbar() {
         ref={menuRef}
         className="fixed top-0 right-0 bottom-0 z-50 w-[300px] md:hidden flex flex-col"
         style={{
-          background: dark ? "rgba(10,13,20,0.98)" : "rgba(252,251,249,0.98)",
+          background: dark ? "rgba(11,20,36,0.98)" : "rgba(243,237,227,0.98)",
           borderLeft: "1px solid var(--border)",
           backdropFilter: "blur(24px)",
           transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
@@ -238,11 +235,11 @@ export default function Navbar() {
         {/* Drawer header */}
         <div className="h-16 flex items-center justify-between px-5 shrink-0" style={{ borderBottom: "1px solid var(--border)" }}>
           <a href="#" className="flex items-center gap-2.5" onClick={close}>
-            <div className="w-7 h-7 rounded-md flex items-center justify-center text-white font-bold text-xs" style={{ background: "var(--coral)" }}>
+            <div className="w-7 h-7 rounded-md flex items-center justify-center text-white font-bold text-xs" style={{ background: "var(--accent)" }}>
               MA
             </div>
             <div>
-              <p className="text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
+              <p className="font-display text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
               <p className="text-[10px] leading-tight" style={{ color: "var(--text-muted)" }}>R&D Engineering Lead · Cegid</p>
             </div>
           </a>
@@ -269,8 +266,8 @@ export default function Navbar() {
                 onClick={() => { setActive(link.href); close(); }}
                 className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200"
                 style={{
-                  color: isActive ? "var(--coral)" : "var(--text-muted)",
-                  background: isActive ? (dark ? "rgba(204,87,51,0.1)" : "rgba(204,87,51,0.06)") : "transparent",
+                  color: isActive ? "var(--accent)" : "var(--text-muted)",
+                  background: isActive ? (dark ? "rgba(107,127,59,0.1)" : "rgba(107,127,59,0.06)") : "transparent",
                   opacity: mobileOpen ? 1 : 0,
                   transform: mobileOpen ? "translateX(0)" : "translateX(12px)",
                   transition: `opacity 300ms ease ${80 + i * 40}ms, transform 300ms ease ${80 + i * 40}ms, background 150ms ease, color 150ms ease`,
@@ -302,7 +299,7 @@ export default function Navbar() {
           </div>
           <a
             href="#contact"
-            className="w-full py-3 text-sm font-semibold text-white rounded-xl text-center btn-coral transition-all"
+            className="w-full py-3 text-sm font-semibold text-white rounded-xl text-center btn-accent transition-all"
             onClick={close}
             style={{
               opacity: mobileOpen ? 1 : 0,

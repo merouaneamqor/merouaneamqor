@@ -1,91 +1,125 @@
 "use client";
 
+import { useState } from "react";
 import { skillGroups as groups, tools } from "@/data/skills";
+import SectionReveal from "@/components/ui/SectionReveal";
 
-const bars: Record<string, string>  = { blue: "bg-blue-500",    indigo: "bg-indigo-500", violet: "bg-violet-500", cyan: "bg-cyan-500",    emerald: "bg-emerald-500", amber: "bg-amber-500" };
-const texts: Record<string, string> = { blue: "text-blue-400",  indigo: "text-indigo-400", violet: "text-violet-400", cyan: "text-cyan-400", emerald: "text-emerald-400", amber: "text-amber-400" };
+const chipColors: Record<string, string> = {
+  blue: "bg-blue-500/10 text-blue-400 border-blue-500/25",
+  indigo: "bg-indigo-500/10 text-indigo-400 border-indigo-500/25",
+  violet: "bg-violet-500/10 text-violet-400 border-violet-500/25",
+  cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/25",
+  emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
+  amber: "bg-amber-500/10 text-amber-400 border-amber-500/25",
+};
 
 export default function Skills() {
+  const [activeCat, setActiveCat] = useState(0);
+  const active = groups[activeCat];
+
   return (
     <section id="skills" className="py-20 relative">
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg, transparent, var(--border-strong), transparent)" }} />
+      <div className="absolute inset-x-0 top-0 h-px section-rule" />
 
       <div className="site-container">
-
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div className="flex flex-col gap-3">
-            <span
-              className="self-start text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded"
-              style={{ fontFamily: "monospace", background: "var(--coral-dim)", color: "var(--coral)", border: "1px solid rgba(204,87,51,0.2)" }}
-            >
-              Skills & Tech Stack
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight" style={{ color: "var(--text)" }}>
-              Production-Grade Depth,<br />
-              <span className="text-gradient-coral">Every Layer of the Stack</span>
-            </h2>
-          </div>
-          <p className="text-sm max-w-xs sm:text-right hidden sm:block" style={{ color: "var(--text-muted)" }}>
-            8+ yrs production reps — UI, APIs, infra, LLMs, and leadership.
-          </p>
-        </div>
-
-        {/* Skill groups */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {groups.map(g => (
-            <div
-              key={g.cat}
-              className="rounded-2xl p-5 flex flex-col gap-3"
-              style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-            >
-              <p className={`text-[10px] font-bold uppercase tracking-[0.18em] ${texts[g.color]}`} style={{ fontFamily: "monospace" }}>{g.cat}</p>
-              <div className="flex flex-col gap-3">
-                {g.skills.map(s => (
-                  <div key={s.n}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs" style={{ color: "var(--text)" }}>{s.n}</span>
-                      <span className="text-[10px] tabular-nums" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>{s.v}%</span>
-                    </div>
-                    <div className="h-0.5 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
-                      <div className={`h-full rounded-full ${bars[g.color]}`} style={{ width: `${s.v}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Tools */}
-        <div
-          className="rounded-2xl p-5"
-          style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              className="text-[9px] font-bold uppercase tracking-[0.2em] px-2 py-0.5 rounded-sm"
-              style={{ fontFamily: "monospace", background: "var(--bg-card-alt)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
-            >
-              Full Ecosystem
-            </span>
-            <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
-            <span className="text-[10px]" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>40+ tools</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {tools.map(t => (
+        <SectionReveal>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+            <div className="flex flex-col gap-3">
               <span
-                key={t}
-                className="px-2.5 py-1 text-xs rounded-lg border cursor-default transition-colors duration-150"
-                style={{ color: "var(--text-muted)", background: "var(--bg-card-alt)", borderColor: "var(--border)" }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(204,87,51,0.3)"}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"}
+                className="self-start label-hand px-2.5 py-1 rounded"
+                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
               >
-                {t}
+                Skills & Tech Stack
               </span>
-            ))}
+              <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
+                Production-Grade Depth,<br />
+                <span className="text-gradient-accent">Every Layer of the Stack</span>
+              </h2>
+            </div>
+            <p className="text-sm max-w-xs sm:text-right hidden sm:block" style={{ color: "var(--text-muted)" }}>
+              8+ yrs production reps — UI, APIs, infra, LLMs, and leadership.
+            </p>
           </div>
-        </div>
+        </SectionReveal>
+
+        <SectionReveal delay={0.08}>
+          <div
+            className="rounded-2xl p-5 sm:p-6 mb-4"
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+          >
+            <div
+              role="tablist"
+              aria-label="Skill categories"
+              className="flex flex-wrap gap-2 mb-6"
+            >
+              {groups.map((g, i) => {
+                const isActive = activeCat === i;
+                return (
+                  <button
+                    key={g.cat}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCat(i)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+                    style={{
+                      background: isActive ? "var(--accent-dim)" : "var(--bg-card-alt)",
+                      color: isActive ? "var(--accent)" : "var(--text-muted)",
+                      border: `1px solid ${isActive ? "rgba(107,127,59,0.3)" : "var(--border)"}`,
+                    }}
+                  >
+                    {g.cat}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap gap-2 min-h-[88px]">
+              {active.skills.map((s) => (
+                <span
+                  key={s.n}
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium border ${chipColors[active.color]}`}
+                >
+                  {s.n}
+                  <span className="text-[10px] tabular-nums opacity-70" style={{  }}>
+                    {s.v}%
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={0.12}>
+          <div
+            className="rounded-2xl p-5"
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <span
+                className="label-hand text-[0.95rem] px-2 py-0.5 rounded-sm"
+                style={{ background: "var(--bg-card-alt)", color: "var(--text-muted)", border: "1px solid var(--border)" }}
+              >
+                Full Ecosystem
+              </span>
+              <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
+              <span className="text-[10px]" style={{ color: "var(--text-muted)" }}>40+ tools</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {tools.map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-1 text-xs rounded-lg border cursor-default transition-colors duration-150"
+                  style={{ color: "var(--text-muted)", background: "var(--bg-card-alt)", borderColor: "var(--border)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.3)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import ChapterRail from "@/components/layout/ChapterRail";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg)]">
       <Navbar />
+      <ChapterRail />
       <Hero />
       <Contributions />
       <About />

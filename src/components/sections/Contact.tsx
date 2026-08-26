@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { channels, availability, availabilityStatus } from "@/data/contact";
+import SectionReveal from "@/components/ui/SectionReveal";
 
 const ChannelIcon = ({ id }: { id: string }) => {
   if (id === "linkedin") return <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>;
@@ -45,22 +46,22 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 relative">
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg, transparent, var(--border-strong), transparent)" }} />
+      <div className="absolute inset-x-0 top-0 h-px section-rule" />
 
       <div className="site-container relative">
-
+        <SectionReveal>
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
           <div className="flex flex-col gap-3">
             <span
-              className="self-start text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded"
-              style={{ fontFamily: "monospace", background: "var(--coral-dim)", color: "var(--coral)", border: "1px solid rgba(204,87,51,0.2)" }}
+              className="self-start label-hand px-2.5 py-1 rounded"
+              style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
             >
-              Let's Work Together
+              Let&apos;s Work Together
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight" style={{ color: "var(--text)" }}>
-              Let's Solve a<br />
-              <span className="text-gradient-coral">Real Engineering Problem</span>
+            <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
+              Let&apos;s Solve a<br />
+              <span className="text-gradient-accent">Real Engineering Problem</span>
             </h2>
           </div>
           <p className="text-sm max-w-xs sm:text-right hidden sm:block" style={{ color: "var(--text-muted)" }}>
@@ -83,14 +84,14 @@ export default function Contact() {
                   rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="flex items-center gap-3 p-3.5 rounded-xl transition-colors duration-150"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(204,87,51,0.3)"}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.3)"}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"}
                 >
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--coral-dim)", color: "var(--coral)" }}>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--accent-dim)", color: "var(--accent)" }}>
                     <ChannelIcon id={ch.icon} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-widest" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>{ch.label}</p>
+                    <p className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>{ch.label}</p>
                     <p className="text-sm font-medium truncate" style={{ color: "var(--text)" }}>{ch.value}</p>
                   </div>
                 </a>
@@ -128,7 +129,7 @@ export default function Contact() {
                   </svg>
                 </div>
                 <h3 className="font-semibold text-lg mb-1" style={{ color: "var(--text)" }}>Message Sent</h3>
-                <p className="text-sm" style={{ color: "var(--text-muted)" }}>I'll reply within 24 hours.</p>
+                <p className="text-sm" style={{ color: "var(--text-muted)" }}>I&apos;ll reply within 24 hours.</p>
               </div>
             ) : (
               <form
@@ -138,21 +139,21 @@ export default function Contact() {
               >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>Name *</label>
+                    <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Name *</label>
                     <input type="text" name="name" required value={form.name} onChange={change} placeholder="Your name" className={inputCls} style={inputStyle} />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>Email *</label>
+                    <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Email *</label>
                     <input type="email" name="email" required value={form.email} onChange={change} placeholder="you@company.com" className={inputCls} style={inputStyle} />
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>Company</label>
+                    <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Company</label>
                     <input type="text" name="company" value={form.company} onChange={change} placeholder="Your company" className={inputCls} style={inputStyle} />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>Budget Range</label>
+                    <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Budget Range</label>
                     <select name="budget" value={form.budget} onChange={change} className={inputCls} style={inputStyle}>
                       <option value="">Select budget</option>
                       <option value="<5k">&lt; $5,000</option>
@@ -164,13 +165,13 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>Message *</label>
+                  <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Message *</label>
                   <textarea name="message" required value={form.message} onChange={change} rows={5} placeholder="Describe your project, team, and what help you need..." className={`${inputCls} resize-none`} style={inputStyle} />
                 </div>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 disabled:opacity-50 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 btn-coral transition-colors"
+                  className="w-full py-3 disabled:opacity-50 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 btn-accent transition-colors"
                 >
                   {submitting ? (
                     <><svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>Sending…</>
@@ -183,6 +184,7 @@ export default function Contact() {
             )}
           </div>
         </div>
+        </SectionReveal>
       </div>
     </section>
   );
