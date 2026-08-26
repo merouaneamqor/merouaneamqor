@@ -48,12 +48,12 @@ export default function Contributions() {
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
-                Companies &amp; Projects<br />
-                <span className="text-gradient-accent">I&apos;ve Shaped</span>
+                Companies & Projects<br />
+                <span className="text-gradient-accent">{"I've Shaped"}</span>
               </h2>
             </div>
             <p className="text-sm max-w-xs text-right hidden sm:block" style={{ color: "var(--text-muted)" }}>
-              Enterprise SaaS leadership to open-source contributions across the Rails &amp; JS ecosystem.
+              Enterprise SaaS leadership to open-source contributions across the Rails & JS ecosystem.
             </p>
           </div>
         </SectionReveal>

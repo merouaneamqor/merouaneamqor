@@ -57,10 +57,10 @@ export default function Contact() {
               className="self-start label-hand px-2.5 py-1 rounded"
               style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
             >
-              Let&apos;s Work Together
+              {"Let's Work Together"}
             </span>
             <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
-              Let&apos;s Solve a<br />
+              {"Let's Solve a"}<br />
               <span className="text-gradient-accent">Real Engineering Problem</span>
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function Contact() {
                   </svg>
                 </div>
                 <h3 className="font-semibold text-lg mb-1" style={{ color: "var(--text)" }}>Message Sent</h3>
-                <p className="text-sm" style={{ color: "var(--text-muted)" }}>I&apos;ll reply within 24 hours.</p>
+                <p className="text-sm" style={{ color: "var(--text-muted)" }}>{"I'll reply within 24 hours."}</p>
               </div>
             ) : (
               <form

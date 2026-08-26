@@ -11,13 +11,23 @@ export default function Testimonials() {
   const reduce = useReducedMotion();
   const t = testimonials[index];
 
-  const go = useCallback((next: number) => {
-    setDirection(next > index || (index === testimonials.length - 1 && next === 0) ? 1 : -1);
-    setIndex(next);
-  }, [index]);
+  const goTo = useCallback((nextIdx: number, dir: 1 | -1) => {
+    setDirection(dir);
+    setIndex(nextIdx);
+  }, []);
 
-  const prev = () => go((index - 1 + testimonials.length) % testimonials.length);
-  const next = () => go((index + 1) % testimonials.length);
+  const prev = () =>
+    goTo((index - 1 + testimonials.length) % testimonials.length, -1);
+  const next = () =>
+    goTo((index + 1) % testimonials.length, 1);
+
+  const jumpTo = (i: number) => {
+    if (i === index) return;
+    const len = testimonials.length;
+    const forward = (i - index + len) % len;
+    const backward = (index - i + len) % len;
+    goTo(i, forward <= backward ? 1 : -1);
+  };
 
   return (
     <section id="testimonials" className="py-20 relative">
@@ -34,7 +44,7 @@ export default function Testimonials() {
                 Testimonials
               </span>
               <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
-                What CTOs &amp; Founders<br />
+                What CTOs & Founders<br />
                 <span className="text-gradient-accent">Say After Shipping Together</span>
               </h2>
             </div>
@@ -69,12 +79,12 @@ export default function Testimonials() {
                   className="text-base sm:text-lg leading-relaxed absolute inset-0"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  &ldquo;{t.quote}&rdquo;
+                  “{t.quote}”
                 </motion.blockquote>
               </AnimatePresence>
               {/* Spacer for absolute quote height */}
               <p className="text-base sm:text-lg leading-relaxed invisible" aria-hidden="true">
-                &ldquo;{t.quote}&rdquo;
+                “{t.quote}”
               </p>
             </div>
 
@@ -108,7 +118,7 @@ export default function Testimonials() {
                       key={i}
                       type="button"
                       aria-label={`Go to testimonial ${i + 1}`}
-                      onClick={() => go(i)}
+                      onClick={() => jumpTo(i)}
                       className="rounded-full transition-all"
                       style={{
                         width: i === index ? 18 : 6,

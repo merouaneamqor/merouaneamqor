@@ -75,7 +75,7 @@ export default function Hero() {
                 Merouane Amqor
               </p>
               <h1 className="text-[2.6rem] sm:text-[3.35rem] xl:text-[3.85rem] font-semibold leading-[1.12]" style={{ color: "var(--text)" }}>
-                I build &amp; ship
+                I build & ship
                 <br />
                 <span className="text-gradient-accent italic">SaaS products</span>
                 <br />
@@ -86,7 +86,7 @@ export default function Hero() {
                   <path d="M1 5.5 C12 1.5, 28 7, 39 3.5" fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
                 </svg>
                 <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>
-                  Cegid · Europe&apos;s enterprise SaaS leader · 700 000+ active users
+                  Cegid · {"Europe's"} enterprise SaaS leader · 700 000+ active users
                 </p>
               </div>
             </div>

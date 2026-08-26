@@ -28,7 +28,8 @@ export default function ChapterRail() {
           const topmost = visible.reduce((a, b) =>
             a.boundingClientRect.top < b.boundingClientRect.top ? a : b
           );
-          setActive("#" + topmost.target.id);
+          const id = (topmost.target as HTMLElement).id;
+          if (id) setActive("#" + id);
         }
       },
       { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
