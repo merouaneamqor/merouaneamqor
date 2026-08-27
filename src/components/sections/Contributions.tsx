@@ -39,7 +39,7 @@ export default function Contributions() {
               <div className="flex items-center gap-3">
                 <span
                   className="label-hand px-2.5 py-1 rounded"
-                  style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                  style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
                 >
                   Track Record
                 </span>
@@ -75,7 +75,7 @@ export default function Contributions() {
                     boxShadow: "inset 3px 0 0 var(--accent)",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.35)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(91,58,120,0.35)";
                     (e.currentTarget as HTMLElement).style.background = "var(--bg-card-alt)";
                   }}
                   onMouseLeave={(e) => {
@@ -156,7 +156,7 @@ export default function Contributions() {
                     className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border shrink-0 transition-colors duration-150"
                     style={{ borderColor: "var(--border)", background: "var(--bg-card-alt)" }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.35)";
+                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(91,58,120,0.35)";
                       (e.currentTarget as HTMLElement).style.background = "var(--accent-dim)";
                     }}
                     onMouseLeave={(e) => {

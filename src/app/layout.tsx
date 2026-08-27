@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Fraunces, Karla, Caveat, Geist_Mono } from "next/font/google";
+import { Caveat, Karla, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-display",
+const caveat = Caveat({
+  variable: "--font-hand",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
 });
 const karla = Karla({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-});
-const caveat = Caveat({
-  variable: "--font-hand",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
 });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
@@ -81,11 +75,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${karla.variable} ${caveat.variable} ${geistMono.variable}`}
+      className={`${caveat.variable} ${karla.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Prevent flash: apply stored theme before first paint */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');})()` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>

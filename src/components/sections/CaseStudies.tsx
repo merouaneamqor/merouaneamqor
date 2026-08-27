@@ -28,7 +28,7 @@ export default function CaseStudies() {
             <div className="flex flex-col gap-3">
               <span
                 className="self-start label-hand px-2.5 py-1 rounded"
-                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
               >
                 Case Studies
               </span>
@@ -57,7 +57,7 @@ export default function CaseStudies() {
                   className="rounded-2xl overflow-hidden transition-colors duration-150"
                   style={{
                     background: "var(--bg-card)",
-                    border: `1px solid ${isOpen ? "rgba(107,127,59,0.3)" : "var(--border)"}`,
+                    border: `1px solid ${isOpen ? "rgba(91,58,120,0.3)" : "var(--border)"}`,
                   }}
                 >
                   <div className="px-5 sm:px-6 py-5">
@@ -102,7 +102,7 @@ export default function CaseStudies() {
                           style={{
                             color: "var(--accent)",
                             background: isOpen ? "var(--accent-dim)" : "transparent",
-                            border: "1px solid rgba(107,127,59,0.25)",
+                            border: "1px solid rgba(91,58,120,0.25)",
                           }}
                         >
                           {isOpen ? "Hide story" : "Read the story"}

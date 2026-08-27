@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { values, helps, languages } from "@/data/about";
 import SectionReveal from "@/components/ui/SectionReveal";
 
@@ -20,9 +21,9 @@ export default function About() {
 
       <div className="site-container">
         <SectionReveal>
-          <div className="grid lg:grid-cols-[1fr_440px] gap-14 items-start">
+          <div className="grid lg:grid-cols-[1fr_min(27.5rem,100%)] gap-8 lg:gap-14 items-start">
 
-            <div className="flex flex-col gap-8">
+            <div className="order-2 lg:order-1 flex flex-col gap-8">
               <div className="flex flex-col gap-3">
                 <span
                   className="self-start label-hand px-2.5 py-1 rounded"
@@ -31,8 +32,8 @@ export default function About() {
                   Engineering Profile
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-semibold leading-snug" style={{ color: "var(--text)" }}>
-                  Senior Engineer Who<br />
-                  <span className="text-gradient-accent">Owns the Outcome</span>
+                  Senior engineer who<br />
+                  <span className="marker-ul">owns the outcome</span>
                 </h2>
                 <p className="text-base leading-relaxed max-w-lg" style={{ color: "var(--text-muted)" }}>
                   R&D Engineering Lead at <span style={{ color: "var(--text)", fontWeight: 600 }}>Cegid</span> · 700k+ businesses · 8+ yrs shipping SaaS, growth platforms, and AI systems.
@@ -73,7 +74,23 @@ export default function About() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="order-1 lg:order-2 flex flex-col gap-3">
+              <figure className="photo-polaroid relative mb-2">
+                <Image
+                  src="/avatar.jpg"
+                  alt="Merouane Amqor at his desk in Casablanca"
+                  width={880}
+                  height={1100}
+                  className="w-full h-auto rounded-sm"
+                />
+                <figcaption
+                  className="absolute bottom-2 left-0 right-0 text-center font-hand text-xl"
+                  style={{ color: "var(--accent)" }}
+                >
+                  that&apos;s me — Casablanca
+                </figcaption>
+              </figure>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {values.map((v) => {
                   const isOpen = openValue === v.title;

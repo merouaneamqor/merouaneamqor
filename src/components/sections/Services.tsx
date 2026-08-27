@@ -44,7 +44,7 @@ export default function Services() {
             <div className="flex flex-col gap-3">
               <span
                 className="self-start label-hand px-2.5 py-1 rounded"
-                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
               >
                 Services
               </span>

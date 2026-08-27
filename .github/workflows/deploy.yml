@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [master]
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   NODE_VERSION: "20"
@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.sha }}
 
       - name: Resolve deploy auth
         id: auth
@@ -96,6 +98,22 @@ jobs:
           fi
           echo "Export ready ($(du -sh "${PUBLISH_DIR}" | cut -f1))"
 
+      - name: Pack site for the release
+        if: github.event_name == 'release'
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event.release.tag_name }}"
+          zip -r "merouaneamqor-${TAG}.zip" "${PUBLISH_DIR}"
+          echo "ASSET=merouaneamqor-${TAG}.zip" >> "$GITHUB_ENV"
+
+      - name: Attach site zip to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: merouaneamqor-${{ github.event.release.tag_name }}.zip
+          fail_on_unmatched_files: true
+
       - name: Deploy via deploy key
         if: steps.auth.outputs.mode == 'deploy_key'
         uses: peaceiris/actions-gh-pages@v4
@@ -107,7 +125,7 @@ jobs:
           force_orphan: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
-          commit_message: "deploy: ${{ github.repository }}@${{ github.sha }}"
+          commit_message: "deploy: ${{ github.repository }}@${{ github.event.release.tag_name || github.sha }}"
           enable_jekyll: false
 
       - name: Deploy via PERSONAL_TOKEN
@@ -121,16 +139,18 @@ jobs:
           force_orphan: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
-          commit_message: "deploy: ${{ github.repository }}@${{ github.sha }}"
+          commit_message: "deploy: ${{ github.repository }}@${{ github.event.release.tag_name || github.sha }}"
           enable_jekyll: false
 
       - name: Summary
         if: success()
         run: |
+          TAG="${{ github.event.release.tag_name || github.sha }}"
           {
             echo "## Deployed"
             echo ""
-            echo "- **Source:** \`${{ github.repository }}\` @ \`${{ github.sha }}\`"
+            echo "- **Source:** \`${{ github.repository }}\` @ \`${TAG}\`"
+            echo "- **Trigger:** \`${{ github.event_name }}\`"
             echo "- **Target:** [\`${PAGES_REPO}\`](https://github.com/${PAGES_REPO}) (\`${PUBLISH_BRANCH}\`)"
             echo "- **Site:** https://merouaneamqor.github.io/"
           } >> "$GITHUB_STEP_SUMMARY"

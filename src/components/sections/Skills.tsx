@@ -27,7 +27,7 @@ export default function Skills() {
             <div className="flex flex-col gap-3">
               <span
                 className="self-start label-hand px-2.5 py-1 rounded"
-                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
               >
                 Skills & Tech Stack
               </span>
@@ -65,7 +65,7 @@ export default function Skills() {
                     style={{
                       background: isActive ? "var(--accent-dim)" : "var(--bg-card-alt)",
                       color: isActive ? "var(--accent)" : "var(--text-muted)",
-                      border: `1px solid ${isActive ? "rgba(107,127,59,0.3)" : "var(--border)"}`,
+                      border: `1px solid ${isActive ? "rgba(91,58,120,0.3)" : "var(--border)"}`,
                     }}
                   >
                     {g.cat}
@@ -111,7 +111,7 @@ export default function Skills() {
                   key={t}
                   className="px-2.5 py-1 text-xs rounded-lg border cursor-default transition-colors duration-150"
                   style={{ color: "var(--text-muted)", background: "var(--bg-card-alt)", borderColor: "var(--border)" }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.3)")}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(91,58,120,0.3)")}
                   onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")}
                 >
                   {t}

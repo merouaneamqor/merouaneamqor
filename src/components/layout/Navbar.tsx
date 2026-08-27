@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { availabilityStatus } from "@/data/contact";
 import { navLinks } from "@/data/navigation";
+import Logo from "@/components/ui/Logo";
 
 function SunIcon() {
   return (
@@ -89,7 +89,7 @@ export default function Navbar() {
 
   function close() { setMobileOpen(false); }
 
-  const bg = dark ? "rgba(11,20,36,0.92)" : "rgba(243,237,227,0.92)";
+  const bg = dark ? "rgba(22,20,26,0.92)" : "rgba(255,255,255,0.92)";
 
   return (
     <>
@@ -114,15 +114,13 @@ export default function Navbar() {
 
         <div className="site-container h-16 flex items-center justify-between gap-4">
 
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group shrink-0" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 transition-all duration-200 group-hover:scale-105" style={{ boxShadow: "0 2px 8px rgba(107,127,59,0.3)" }}>
-              <Image src="/avatar.jpg" alt="Merouane Amqor" width={32} height={32} className="object-cover object-top w-full h-full" />
-            </div>
-            <div className="hidden sm:block">
-              <p className="font-display text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
-              <p className="text-[10px] leading-tight" style={{ color: "var(--text-muted)" }}>R&D Engineering Lead · Cegid</p>
-            </div>
+          <a
+            href="#"
+            aria-label="AMQOR home"
+            className="flex items-center group shrink-0"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <Logo markClassName="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105" />
           </a>
 
           {/* Desktop nav */}
@@ -223,9 +221,9 @@ export default function Navbar() {
       {/* Mobile drawer */}
       <div
         ref={menuRef}
-        className="fixed top-0 right-0 bottom-0 z-50 w-[300px] md:hidden flex flex-col"
+        className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[20rem] md:hidden flex flex-col"
         style={{
-          background: dark ? "rgba(11,20,36,0.98)" : "rgba(243,237,227,0.98)",
+          background: dark ? "rgba(22,20,26,0.98)" : "rgba(255,255,255,0.98)",
           borderLeft: "1px solid var(--border)",
           backdropFilter: "blur(24px)",
           transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
@@ -234,14 +232,8 @@ export default function Navbar() {
       >
         {/* Drawer header */}
         <div className="h-16 flex items-center justify-between px-5 shrink-0" style={{ borderBottom: "1px solid var(--border)" }}>
-          <a href="#" className="flex items-center gap-2.5" onClick={close}>
-            <div className="w-7 h-7 rounded-md flex items-center justify-center text-white font-bold text-xs" style={{ background: "var(--accent)" }}>
-              MA
-            </div>
-            <div>
-              <p className="font-display text-sm font-semibold leading-tight" style={{ color: "var(--text)" }}>Merouane Amqor</p>
-              <p className="text-[10px] leading-tight" style={{ color: "var(--text-muted)" }}>R&D Engineering Lead · Cegid</p>
-            </div>
+          <a href="#" className="flex items-center gap-2" onClick={close} aria-label="AMQOR home">
+            <Logo markClassName="w-8 h-8" />
           </a>
           <button
             onClick={close}
@@ -267,7 +259,7 @@ export default function Navbar() {
                 className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200"
                 style={{
                   color: isActive ? "var(--accent)" : "var(--text-muted)",
-                  background: isActive ? (dark ? "rgba(107,127,59,0.1)" : "rgba(107,127,59,0.06)") : "transparent",
+                  background: isActive ? (dark ? "rgba(91,58,120,0.1)" : "rgba(91,58,120,0.06)") : "transparent",
                   opacity: mobileOpen ? 1 : 0,
                   transform: mobileOpen ? "translateX(0)" : "translateX(12px)",
                   transition: `opacity 300ms ease ${80 + i * 40}ms, transform 300ms ease ${80 + i * 40}ms, background 150ms ease, color 150ms ease`,

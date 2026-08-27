@@ -26,7 +26,7 @@ export default function Experience() {
             <div className="flex flex-col gap-3">
               <span
                 className="self-start label-hand px-2.5 py-1 rounded"
-                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
               >
                 Experience
               </span>
@@ -69,7 +69,7 @@ export default function Experience() {
                     style={{
                       background: s.active ? "var(--accent-dim)" : "var(--bg-card-alt)",
                       color: s.active ? "var(--accent)" : "var(--text-muted)",
-                      border: s.current ? "1px solid rgba(107,127,59,0.3)" : "1px solid transparent",
+                      border: s.current ? "1px solid rgba(91,58,120,0.3)" : "1px solid transparent",
                     }}
                   >
                     {s.label}
@@ -82,7 +82,7 @@ export default function Experience() {
 
         <SectionReveal delay={0.1}>
           <div className="relative">
-            <div className="absolute left-[22px] top-6 bottom-0 w-px hidden md:block" style={{ background: `linear-gradient(to bottom, rgba(107,127,59,0.4), var(--border), transparent)` }} />
+            <div className="absolute left-[22px] top-6 bottom-0 w-px hidden md:block" style={{ background: `linear-gradient(to bottom, rgba(91,58,120,0.4), var(--border), transparent)` }} />
 
             <div className="flex flex-col gap-5">
               {experiences.map((e) => {
@@ -90,7 +90,7 @@ export default function Experience() {
                 const panelId = `exp-panel-${e.role.replace(/\s+/g, "-").toLowerCase()}`;
                 return (
                   <div key={e.role} className="relative md:pl-14">
-                    <div className="absolute left-3.5 top-5 w-4 h-4 rounded-full border-2 hidden md:flex items-center justify-center" style={{ borderColor: "rgba(107,127,59,0.5)", background: "var(--bg)" }}>
+                    <div className="absolute left-3.5 top-5 w-4 h-4 rounded-full border-2 hidden md:flex items-center justify-center" style={{ borderColor: "rgba(91,58,120,0.5)", background: "var(--bg)" }}>
                       <div className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--accent)" }} />
                     </div>
 
@@ -112,7 +112,7 @@ export default function Experience() {
                               {e.current && (
                                 <span
                                   className="label-hand text-[0.9rem] px-1.5 py-0.5 rounded-sm"
-                                  style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+                                  style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
                                 >
                                   Current
                                 </span>

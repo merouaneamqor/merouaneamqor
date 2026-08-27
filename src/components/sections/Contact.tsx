@@ -55,7 +55,7 @@ export default function Contact() {
           <div className="flex flex-col gap-3">
             <span
               className="self-start label-hand px-2.5 py-1 rounded"
-              style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(107,127,59,0.2)" }}
+              style={{ background: "var(--accent-dim)", color: "var(--accent)", border: "1px solid rgba(91,58,120,0.2)" }}
             >
               {"Let's Work Together"}
             </span>
@@ -84,7 +84,7 @@ export default function Contact() {
                   rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="flex items-center gap-3 p-3.5 rounded-xl transition-colors duration-150"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(107,127,59,0.3)"}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(91,58,120,0.3)"}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"}
                 >
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--accent-dim)", color: "var(--accent)" }}>
