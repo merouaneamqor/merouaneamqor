@@ -28,15 +28,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify PERSONAL_TOKEN
+      - name: Resolve deploy auth
+        id: auth
         env:
           TOKEN: ${{ secrets.PERSONAL_TOKEN }}
+          DEPLOY_KEY: ${{ secrets.ACTIONS_DEPLOY_KEY }}
         run: |
           set -euo pipefail
 
+          if [ -n "${DEPLOY_KEY}" ]; then
+            echo "mode=deploy_key" >> "$GITHUB_OUTPUT"
+            echo "Using ACTIONS_DEPLOY_KEY (SSH deploy key)."
+            exit 0
+          fi
+
           if [ -z "${TOKEN}" ]; then
-            echo "::error::PERSONAL_TOKEN is missing. Add it under Settings → Secrets → Actions."
-            echo "Use a fine-grained PAT with access to ${PAGES_REPO} and Contents: Read and write."
+            echo "::error::No deploy credentials."
+            echo "Add ONE secret on merouaneamqor/merouaneamqor:"
+            echo "  • ACTIONS_DEPLOY_KEY — write Deploy Key private key for ${PAGES_REPO} (recommended)"
+            echo "  • PERSONAL_TOKEN — fine-grained PAT, Contents: Read and write on ${PAGES_REPO}"
             exit 1
           fi
 
@@ -46,20 +56,23 @@ jobs:
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/${PAGES_REPO}")
 
+          echo "Repo API HTTP ${code}"
           if [ "${code}" != "200" ]; then
-            echo "::error::Cannot access ${PAGES_REPO} (HTTP ${code})."
-            echo "Grant the PAT repository access to ${PAGES_REPO}."
+            echo "::error::PAT cannot access ${PAGES_REPO} (HTTP ${code})."
+            echo "Fine-grained token must include repository ${PAGES_REPO}."
             exit 1
           fi
 
           can_push=$(jq -r '.permissions.push // false' /tmp/pages-repo.json)
+          echo "permissions.push=${can_push}"
           if [ "${can_push}" != "true" ]; then
-            echo "::error::Token can see ${PAGES_REPO} but cannot push (403 risk)."
-            echo "Edit the fine-grained PAT → Permissions → Contents → Read and write."
+            echo "::error::PAT cannot push to ${PAGES_REPO}."
+            echo "Set Contents → Read and write (not Read-only)."
             exit 1
           fi
 
-          echo "Deploy token OK — push access to ${PAGES_REPO}."
+          echo "mode=token" >> "$GITHUB_OUTPUT"
+          echo "PERSONAL_TOKEN looks usable."
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -77,27 +90,38 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -f "${PUBLISH_DIR}/index.html" ]; then
-            echo "::error::${PUBLISH_DIR}/index.html missing after build. Check next.config output: 'export'."
+            echo "::error::${PUBLISH_DIR}/index.html missing after build."
             ls -la "${PUBLISH_DIR}" || true
             exit 1
           fi
-          echo "Export ready:"
-          find "${PUBLISH_DIR}" -maxdepth 2 -type f | head -40
-          du -sh "${PUBLISH_DIR}"
+          echo "Export ready ($(du -sh "${PUBLISH_DIR}" | cut -f1))"
 
-      - name: Deploy to ${{ env.PAGES_REPO }}
+      - name: Deploy via deploy key
+        if: steps.auth.outputs.mode == 'deploy_key'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          external_repository: ${{ env.PAGES_REPO }}
+          publish_branch: ${{ env.PUBLISH_BRANCH }}
+          publish_dir: ${{ env.PUBLISH_DIR }}
+          force_orphan: false
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "deploy: ${{ github.repository }}@${{ github.sha }}"
+          enable_jekyll: false
+
+      - name: Deploy via PERSONAL_TOKEN
+        if: steps.auth.outputs.mode == 'token'
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.PERSONAL_TOKEN }}
           external_repository: ${{ env.PAGES_REPO }}
           publish_branch: ${{ env.PUBLISH_BRANCH }}
           publish_dir: ${{ env.PUBLISH_DIR }}
-          # Clean publish-only history on the pages repo (avoids stale files / merge noise)
-          force_orphan: true
+          force_orphan: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: "deploy: ${{ github.repository }}@${{ github.sha }}"
-          # Keep Next static assets; action also creates .nojekyll
           enable_jekyll: false
 
       - name: Summary
